@@ -1,0 +1,4 @@
+# Tell GitHub to count the Maestro flows (YAML) in the language bar,
+# so the repo shows as YAML, not Shell.
+*.yaml linguist-detectable=true
+*.yml linguist-detectable=true
