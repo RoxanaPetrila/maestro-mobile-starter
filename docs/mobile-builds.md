@@ -27,6 +27,26 @@ what users get.
 
 ---
 
+## 0. Already have a test build file? Skip the building
+
+If the team or CI gives you a ready test build, you don't need steps 1–6.
+Only install it and check it:
+
+1. **Make sure it's the right kind of file:**
+   - Android: an `.apk` made for the test environment.
+   - iOS simulator: a **simulator** build (an `.app` folder, often shared
+     zipped). An `.ipa` is made for real iPhones and **won't install on a
+     simulator**: ask the team for a simulator build.
+2. **Uninstall the old app first**, then install the new one:
+   - Android: `adb uninstall <app id>`, then `adb install <path to the .apk>`
+   - iOS: `xcrun simctl uninstall booted <app id>`, then
+     `xcrun simctl install booted <path to the .app>`
+3. **Check it** (step 7), with one difference for "is it recent?": the
+   install date only tells you when you installed it, not which code is
+   inside. Compare the build's **version or build number** (in the app's
+   settings or about screen, or in the CI run that made it) with the one you
+   expect to test.
+
 ## 1. One-time setup
 
 | what | how to check |

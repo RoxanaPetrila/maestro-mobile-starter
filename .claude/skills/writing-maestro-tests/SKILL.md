@@ -76,12 +76,17 @@ Ask: "Test on the shared test environment (default) or on your local stack?"
 ## 6. The build
 
 Ask: "Do you already have a test build with the latest code (of `<ref>`)
-installed on the emulator / simulator?"
+installed on the emulator / simulator? Or a build file from the team or CI?"
 
 - **Yes** → check, don't trust (`docs/mobile-builds.md` § 7): the app is
   installed on each booted device, and its install time is after the last
   app-code commit of `<ref>`. If they agree, go on. If not, show both dates and
   ask again.
+- **"I have a build file"** (from the team or CI, not installed yet) → don't
+  build. Follow `docs/mobile-builds.md` § 0: check it's the right kind of
+  file (an iOS simulator needs a simulator `.app`, not an `.ipa`), uninstall
+  the old app, install it, then check it (§ 7), comparing the **version or
+  build number** instead of the install date.
 - **No** (or the check failed) → offer to build, per platform. On a yes,
   follow `docs/mobile-builds.md` exactly, in order:
   - § 3: use the app's test build type. Only if there is none: the
