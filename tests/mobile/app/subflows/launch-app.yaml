@@ -1,0 +1,13 @@
+# Starts the app completely clean, as if freshly installed (without reinstalling):
+# stops it, clears its data (and the keychain on iOS, where sign-in tokens
+# survive a normal clear), then opens it.
+appId: com.example.app # replace: your app id (same on Android and iOS here)
+---
+- stopApp
+- clearState
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - clearKeychain
+- launchApp

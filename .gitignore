@@ -1,0 +1,10 @@
+# Real values (test accounts, keys): never committed
+.env
+.mcp.json
+
+# Maestro output
+.maestro/
+*.log
+
+# macOS
+.DS_Store

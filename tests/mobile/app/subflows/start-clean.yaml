@@ -1,0 +1,13 @@
+# The first step of EVERY flow: a clean start.
+# 1. launch-app.yaml: a clean start (no data left from an earlier test).
+# 2. Close the first-run popup, if it shows up.
+# Because every flow starts here, each flow can run on its own, in any order.
+#
+# The installed build must already be a TEST build (docs/mobile-builds.md).
+# If your app needs more steps on every start (sign in as a test user, pick a
+# region...), add them here, so every flow gets them.
+appId: com.example.app # replace: your app id
+---
+- runFlow: launch-app.yaml
+- waitForAnimationToEnd
+- runFlow: dismiss-first-run-popup.yaml

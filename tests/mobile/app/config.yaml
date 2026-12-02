@@ -1,0 +1,5 @@
+# Tells Maestro where the tests are when you run the whole app folder:
+# every flow in flows/ and its subfolders (search/, auth/, ...).
+# Helpers in subflows/ are not picked up as tests.
+flows:
+  - 'flows/**'

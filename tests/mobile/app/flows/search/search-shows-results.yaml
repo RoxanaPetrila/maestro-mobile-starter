@@ -1,0 +1,53 @@
+# Example flow: not run against a real app yet.
+#
+# Checks BEHAVIOUR, not data: a word that matches nothing shows the empty
+# state; a common word shows at least one result. No exact product names or
+# counts, because test data changes.
+appId: com.example.app # replace: your app id
+name: Search shows results, or an empty state when nothing matches
+tags:
+  - regression
+  - search
+---
+- runFlow:
+    file: ../../subflows/start-clean.yaml
+    label: 'Start the app clean'
+
+# ── Scenario 1: a word that matches nothing ──────────────────────────────
+- tapOn:
+    id: 'search-input' # replace: your search field id
+    label: 'Tap the search field'
+- inputText:
+    text: 'qxzwv'
+    label: "Type 'qxzwv' (a word that matches nothing)"
+# replace: delete this step if your search runs while you type
+- pressKey:
+    key: Enter
+    label: "Press Enter (the keyboard's search key)"
+- extendedWaitUntil:
+    visible:
+      id: 'search-empty-state' # replace: your "nothing found" element id
+    timeout: 10000
+    label: "Check the 'nothing found' message is shown"
+- assertNotVisible:
+    id: 'search-result' # replace: your result row id
+    label: 'Check no results are listed'
+
+# ── Scenario 2: a word that always finds something ───────────────────────
+- eraseText:
+    label: 'Clear the search field'
+- inputText:
+    text: 'apple' # replace: a word your test data always has
+    label: 'Type a word that always has results'
+# replace: delete this step if your search runs while you type
+- pressKey:
+    key: Enter
+    label: "Press Enter (the keyboard's search key)"
+- extendedWaitUntil:
+    visible:
+      id: 'search-result' # replace: same id as above
+    timeout: 10000
+    label: 'Check at least one result is shown'
+- assertNotVisible:
+    id: 'search-empty-state' # replace: same id as above
+    label: "Check the 'nothing found' message is gone"

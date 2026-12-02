@@ -1,0 +1,22 @@
+# Closes a popup that shows up only on some starts (a welcome screen, a
+# "turn on notifications" question, a consent sheet...), and only if it is
+# there. If it never comes, the flow moves on without failing.
+#
+# Pattern: wait a short time for it (optional), then tap only "when visible".
+# A popup can appear a moment AFTER the app opens, so don't just check once.
+appId: com.example.app # replace: your app id
+---
+- extendedWaitUntil:
+    visible:
+      id: 'first-run-popup-close' # replace: your popup's close button id
+    timeout: 10000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        id: 'first-run-popup-close' # replace: same id as above
+    commands:
+      - tapOn:
+          id: 'first-run-popup-close' # replace: same id as above
+          label: 'Close the first-run popup'
+      - waitForAnimationToEnd
